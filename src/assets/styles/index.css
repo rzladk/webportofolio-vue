@@ -1,0 +1,717 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playwrite+AU+NSW:wght@100..400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap");
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #effffd;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Navbar */
+nav {
+  padding: 10px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
+    rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+  z-index: 1;
+  background-color: #71c9ce;
+}
+nav .logo {
+  display: flex;
+  align-items: center;
+}
+
+nav .logo h1 {
+  font-size: 1rem;
+  margin: 0;
+  color: #000000;
+  font-family: "Playwrite AU NSW", cursive;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+nav ul li {
+  margin-left: 1.5rem;
+}
+nav ul li a {
+  text-decoration: none;
+  color: #000;
+  font-size: 95%;
+  font-weight: 400;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+nav ul li a:hover {
+  background-color: #f5f5f5;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+}
+
+.hamburger .line {
+  width: 25px;
+  height: 1px;
+  background-color: #1f1f1f;
+  display: block;
+  margin: 7px auto;
+  transition: all 0.3s ease-in-out;
+}
+.hamburger-active {
+  transition: all 0.3s ease-in-out;
+  transition-delay: 0.6s;
+  transform: rotate(45deg);
+}
+
+.hamburger-active .line:nth-child(2) {
+  width: 0px;
+}
+
+.hamburger-active .line:nth-child(1),
+.hamburger-active .line:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.hamburger-active .line:nth-child(1) {
+  transform: translateY(12px);
+}
+
+.hamburger-active .line:nth-child(3) {
+  transform: translateY(-5px) rotate(90deg);
+}
+
+.menubar {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 60%;
+  height: 100vh;
+  padding: 20% 0;
+  background: #a6e3e9;
+  transition: all 0.5s ease-in;
+  z-index: 2;
+}
+.active {
+  left: 0;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.menubar ul {
+  padding: 0;
+  list-style: none;
+}
+.menubar ul li {
+  margin-bottom: 32px;
+}
+
+.menubar ul li a {
+  text-decoration: none;
+  color: #000;
+  font-size: 95%;
+  font-weight: 400;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.menubar ul li a:hover {
+  background-color: #f5f5f5;
+}
+
+.menubar ul li a.active {
+  background-color: #f5f5f5;
+}
+
+/* Hero Section */
+.hero-section {
+  background-image: url("/images/header.jpg"); /* Ganti dengan nama file gambar Anda */
+  background-size: cover; /* Penting agar gambar menutupi seluruh area */
+  background-position: center; /* Memusatkan gambar */
+  background-repeat: no-repeat; /* Mencegah pengulangan gambar */
+  height: 60vh; /* Membuat tinggi section sama dengan tinggi viewport */
+  display: flex; /* Mengaktifkan Flexbox */
+  justify-content: center; /* Memusatkan konten secara horizontal */
+  align-items: center; /* Memusatkan konten secara vertikal */
+  text-align: center; /* Memusatkan teks di dalam hero-content */
+  color: #fff; /* Warna teks putih agar kontras dengan gambar gelap */
+  /* Opsional: Tambahkan overlay gelap agar teks lebih mudah dibaca */
+  position: relative;
+  z-index: 1; /* Pastikan konten di atas overlay */
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* Warna hitam dengan opacity 40% */
+  z-index: -1; /* Pastikan overlay di bawah konten */
+}
+
+.hero-content {
+  max-width: 800px; /* Batasi lebar konten agar tidak terlalu melebar */
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 2em; /* Ukuran font untuk judul */
+  margin-bottom: 20px;
+  color: #fff; /* Warna teks judul */
+  font-family: "Playwrite AU NSW", cursive;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.hero-content h2 {
+  font-size: 1.5em; /* Ukuran font untuk subjudul */
+  margin-bottom: 20px;
+  color: #fff; /* Warna teks subjudul */
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.hero-content p {
+  font-size: 1.2em; /* Ukuran font untuk paragraf */
+  margin-bottom: 10px;
+  color: #eee; /* Warna teks paragraf */
+  font-family: "Playwrite AU NSW", cursive;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* --- Typing Animation Styles --- */
+/* Base styles for the animated text */
+.hero-content h1 span,
+.hero-content h2 span,
+.hero-content p span {
+  display: inline-block; /* Essential for width animation */
+  overflow: hidden; /* Hides text outside the animated width */
+  white-space: nowrap; /* Prevents text from wrapping */
+  border-right: 0.15em solid #fff; /* Blinking caret effect */
+  box-sizing: border-box; /* Include padding and border in width */
+  width: 0; /* Set initial width to 0 and apply animation */
+
+  /* Apply typing and blink-caret animations simultaneously to all */
+  animation: typing 3.5s steps(40, end) forwards,
+    blink-caret 0.75s step-end 3 forwards 3.5s; /* Blink 3 times, then disappear after 3.5s (end of typing) */
+  /* If you have different text lengths, adjust the 3.5s (typing duration) accordingly for blink-caret delay */
+}
+
+/* Keyframes for the typing animation */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Keyframes for the blinking caret */
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #fff;
+  }
+}
+
+/* --- About Me Section --- */
+.about-me-section {
+  padding: 80px 20px;
+  /* background-color: #f9f9f9; */
+  color: #333;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.about-content h2 {
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  color: #333;
+  font-family: "Playwrite AU NSW", cursive;
+  font-weight: 700;
+}
+
+.about-details {
+  display: flex;
+  flex-wrap: wrap; /* Memungkinkan wrap pada layar kecil */
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* Jarak antara gambar dan teks */
+}
+
+.about-image {
+  flex-shrink: 0; /* Mencegah gambar menyusut */
+}
+
+.about-image img {
+  width: 250px; /* Ukuran gambar profil */
+  height: 250px;
+  border-radius: 50%; /* Membuat gambar menjadi bulat */
+  object-fit: cover; /* Memastikan gambar mengisi area tanpa terdistorsi */
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.about-text {
+  flex-grow: 1; /* Memungkinkan teks mengisi ruang yang tersedia */
+  max-width: 600px;
+  text-align: left; /* Teks paragraf rata kiri */
+}
+
+.about-text p {
+  font-size: 1.1em;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  font-family: "Noto Sans JP", sans-serif; /* Font yang berbeda untuk paragraf */
+  font-weight: 400;
+  text-align: justify;
+}
+
+/* --- Animasi Fade-in --- */
+.fade-in-item {
+  opacity: 0; /* Awalnya tidak terlihat */
+  transition: opacity 1s ease-out; /* Transisi yang halus selama 1 detik */
+}
+
+/* Kelas yang ditambahkan oleh JavaScript saat elemen terlihat */
+.fade-in-item.is-visible {
+  opacity: 1;
+}
+
+/* Animasi tunda (delay) untuk setiap item agar muncul berurutan */
+.about-content h2.fade-in-item {
+  transition-delay: 0.1s;
+}
+.about-image.fade-in-item {
+  transition-delay: 0.3s;
+}
+.about-text p:nth-of-type(1).fade-in-item {
+  transition-delay: 0.5s;
+}
+.about-text p:nth-of-type(2).fade-in-item {
+  transition-delay: 0.7s;
+}
+.about-text p:nth-of-type(3).fade-in-item {
+  transition-delay: 0.9s;
+}
+
+/* project */
+.project h1 {
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  color: #333;
+  font-family: "Playwrite AU NSW", cursive;
+  font-weight: 700;
+  text-align: center;
+}
+.card-list {
+  display: flex;
+  padding: 3rem;
+  scroll-snap-type: x mandatory;
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  height: 350px;
+  width: 400px;
+  min-width: 250px;
+  padding: 1.5rem;
+}
+.card {
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: -1rem 0 3rem #828282;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-1rem);
+}
+
+.card:hover ~ .card {
+  transform: translateX(130px);
+}
+
+.card:not(:first-child) {
+  margin-left: -130px;
+}
+.card-author {
+  position: relative;
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  align-items: center;
+}
+
+.author-avatar img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  filter: grayscale(50%);
+  margin: 16px 10px;
+}
+
+.half-circle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 48px;
+  fill: none;
+  stroke: #ff8a00;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.card-header {
+  margin-bottom: auto;
+}
+
+.card-header p {
+  font-size: 14px;
+  margin: 0 0 1rem;
+  color: #7a7a8c;
+}
+
+.card-header h2 {
+  font-size: 20px;
+  margin: 0.25rem 0 auto;
+  cursor: pointer;
+  text-align: center;
+  font-family: "poppins", sans-serif;
+  font-weight: 700;
+}
+
+.card-header img {
+  padding: 10px;
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.card-header h2:hover {
+  background: linear-gradient(90deg, #ff8a00, #e52e71);
+  text-shadow: none;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tags {
+  margin: 1rem 0 2rem;
+  padding: 0.5rem 0 1rem;
+  line-height: 2;
+  margin-bottom: 0;
+}
+
+.tags a {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.5rem;
+  color: #7a7a8c;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  border: 3px solid #28242f;
+  border-radius: 2rem;
+  padding: 0.2rem 0.85rem 0.25rem;
+  position: relative;
+}
+
+.tags a:hover {
+  background: linear-gradient(90deg, #ff8a00, #e52e71);
+  text-shadow: none;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  /* -webkit-box-decoration-break: clone; */
+  background-clip: text;
+  border-color: white;
+}
+
+/* skill */
+/* From Uiverse.io by alexruix */
+.card-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 2rem;
+  text-align: center;
+  align-items: stretch;
+}
+
+.card-section h1 {
+  font-size: 2.5rem;
+  margin-top: 1rem;
+  margin-bottom: 4rem;
+  color: #333;
+  font-family: "Playwrite AU NSW", cursive;
+  font-weight: 700;
+  text-align: center;
+  animation: fadeIn 0.8s ease forwards;
+  opacity: 0;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.card-skill {
+  width: 200px;
+  height: auto;
+  border-radius: 20px;
+  background: #f5f5f5;
+  position: relative;
+  padding: 1.8rem 1rem;
+  border: 2px solid #c3c6ce;
+  transition: 0.5s ease-out;
+  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.8s ease forwards;
+  opacity: 0;
+  flex: 1 1 100px;
+}
+
+.card-details {
+  color: black;
+  height: 100%;
+  gap: 0.5em;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 1em;
+  min-height: 60px;
+}
+
+.icon-group i {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #008bf8;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5em;
+}
+
+
+.card-button {
+  transform: translate(-50%, 125%);
+  width: 60%;
+  border-radius: 1rem;
+  border: none;
+  background-color: #008bf8;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  opacity: 0;
+  transition: 0.3s ease-out;
+}
+
+.text-body {
+  color: rgb(134, 134, 134);
+  font-size: 1em;
+  text-align: justify;
+}
+
+.text-title {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.card-skill:hover {
+  border-color: #008bf8;
+  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
+}
+
+.card-skill:hover .card-button {
+  transform: translate(-50%, 50%);
+  opacity: 1;
+}
+
+.card-container .card-skill:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.card-container .card-skill:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.card-container .card-skill:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.card-container .card-skill:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Kontak */
+.contact-form {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.contact-form h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-family: "Playwrite AU NSW", cursive;
+  font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #0056b3;
+}
+
+/* Fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+ * CSS untuk Footer
+ */
+.site-footer {
+  background-color: #71C9CE; /* Warna latar belakang gelap */
+  color: #ffffff;          /* Warna teks abu-abu terang */
+  padding: 40px 20px;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.social-media {
+  margin-bottom: 25px;
+}
+
+.social-media a {
+  color: #000000;             /* Warna ikon putih */
+  margin: 0 15px;
+  font-size: 24px;          /* Ukuran ikon */
+  text-decoration: none;
+  transition: color 0.3s ease; /* Efek transisi saat hover */
+}
+
+/* Efek saat kursor mouse diarahkan ke ikon */
+.social-media a:hover {
+  color: #ffffff; /* Warna ikon berubah menjadi biru */
+}
+
+.copyright {
+  font-size: 14px;
+}
